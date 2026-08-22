@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>For You, In Lavender 💜</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#2d2135;--muted:#75627d;--lav:#a77bc4;--deep:#5d3975;
+  --paper:#fffaff;--line:#eadcf1;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"DM Sans",sans-serif;color:var(--ink);background:#f4eafa;
+  overflow-x:hidden;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+#intro{
+  position:fixed;inset:0;z-index:20;background:#2d2135;color:#fffaff;
+  display:grid;place-items:center;transition:opacity .8s,visibility .8s;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{text-align:center;padding:25px}
+.intro-kicker{letter-spacing:5px;text-transform:uppercase;font-size:11px;opacity:.65}
+.intro-title{font:600 clamp(55px,13vw,120px)/.82 "Cormorant Garamond",serif;margin:22px 0}
+.intro-sub{opacity:.75;max-width:420px;margin:auto;line-height:1.7}
+.open-btn{
+  margin-top:35px;border:1px solid #d9c0e7;background:transparent;color:white;
+  padding:14px 25px;border-radius:99px;transition:.25s
+}
+.open-btn:hover{background:#fffaff;color:#2d2135;transform:translateY(-2px)}
+
+main{display:none}
+main.on{display:block}
+nav{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:10;
+  width:min(92%,700px);display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px 10px 20px;border:1px solid #fff8;
+  background:#ffffffb8;backdrop-filter:blur(18px);border-radius:99px;box-shadow:0 8px 30px #4e30631a
+}
+.brand{font-family:"Cormorant Garamond";font-size:22px;font-weight:700}
+.navlinks{display:flex;gap:6px}
+.navlinks button{border:0;background:transparent;padding:9px 12px;border-radius:99px;color:var(--muted);font-size:12px}
+.navlinks button:hover{background:#eee1f4;color:var(--deep)}
+
+section{min-height:100vh;padding:110px 20px;position:relative}
+.hero{
+  min-height:100vh;display:grid;place-items:center;text-align:center;
+  background:
+   radial-gradient(circle at 18% 20%,#dfc7ed 0 8%,transparent 28%),
+   radial-gradient(circle at 85% 75%,#d7bde7 0 7%,transparent 25%),
+   linear-gradient(145deg,#f9f0fc,#eee1f5);
+}
+.hero .eyebrow{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#886e91}
+.hero h1{font:600 clamp(65px,15vw,150px)/.72 "Cormorant Garamond";margin:28px 0;color:#50315f}
+.hero h1 span{display:block;font-style:italic;color:#9a6ab8}
+.hero p{max-width:510px;margin:30px auto;line-height:1.8;color:var(--muted)}
+.scroll{margin-top:35px;color:#765780;font-size:12px;letter-spacing:2px}
+.scroll:after{content:"↓";display:block;font-size:22px;margin-top:8px}
+
+.wrap{width:min(1000px,100%);margin:auto}
+.label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#95709e}
+h2{font:600 clamp(45px,8vw,80px)/.85 "Cormorant Garamond";color:#52345f;margin:14px 0 25px}
+.lead{max-width:580px;color:var(--muted);line-height:1.8}
+
+/* CHOICE ROOM */
+.choice{
+ background:#302339;color:white;display:grid;align-items:center;
+}
+.choice h2{color:#fffaff}.choice .lead{color:#cbbcd1}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:45px}
+.door{
+ min-height:310px;border:1px solid #ffffff1f;border-radius:28px;background:#ffffff08;
+ color:white;padding:28px;text-align:left;transition:.4s;position:relative;overflow:hidden
+}
+.door:before{content:"";position:absolute;inset:auto -30px -50px;height:160px;background:#b68ad02a;filter:blur(20px)}
+.door:hover{transform:translateY(-8px);background:#ffffff10}
+.door .num{font-size:12px;opacity:.5}
+.door .emoji{font-size:45px;margin:45px 0 20px}
+.door h3{font:600 34px "Cormorant Garamond"}
+.door p{font-size:13px;line-height:1.7;color:#cbbcd1;margin-top:10px}
+#doorText{margin-top:28px;min-height:30px;color:#e7d9ed;text-align:center}
+
+/* FLIP CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}
+.flip{height:270px;perspective:1000px}
+.flip-inner{height:100%;position:relative;transition:transform .7s;transform-style:preserve-3d}
+.flip.open .flip-inner{transform:rotateY(180deg)}
+.face{
+ position:absolute;inset:0;backface-visibility:hidden;border-radius:25px;padding:28px;
+ background:#fffaff;border:1px solid var(--line);box-shadow:0 18px 45px #59336b12
+}
+.front{display:flex;flex-direction:column;justify-content:space-between}
+.front .symbol{font-size:42px}.front small{color:#9a7fa2}
+.front strong{font:600 34px "Cormorant Garamond"}
+.back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;text-align:center;background:#eadcf1}
+.back p{font:500 21px/1.5 "Cormorant Garamond"}
+
+/* RANDOMIZER */
+.random{
+ background:#fdf9ff;
+ display:grid;align-items:center;text-align:center;
+}
+.random-box{
+ width:min(700px,100%);margin:35px auto 0;min-height:260px;
+ display:grid;place-items:center;padding:35px;border-radius:35px;
+ background:linear-gradient(145deg,#eee0f5,#fffaff);border:1px solid var(--line)
+}
+.reason{font:600 clamp(34px,6vw,62px)/1.05 "Cormorant Garamond";max-width:600px;color:#5c3b69}
+.pill{
+ border:0;background:#68447a;color:white;border-radius:99px;padding:14px 22px;margin-top:25px
+}
+
+/* POLAROIDS */
+.room{background:#e8d9ee}
+.polaroids{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.polaroid{
+ background:#fff;padding:12px 12px 28px;box-shadow:0 18px 35px #4d2d5c20;
+ transform:rotate(-2deg);transition:.3s
+}
+.polaroid:nth-child(2){transform:rotate(3deg);margin-top:25px}
+.polaroid:nth-child(3){transform:rotate(-4deg)}
+.polaroid:hover{transform:rotate(0) translateY(-8px)}
+.photo{
+ height:250px;background:linear-gradient(135deg,#d8bce4,#f6eafa);
+ display:grid;place-items:center;color:#8a7093;text-align:center;padding:20px;overflow:hidden
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.caption{font:600 27px "Cormorant Garamond";margin-top:14px;text-align:center}
+
+/* VAULT */
+.vault{background:#271d2e;color:white}
+.vault h2{color:white}.vault .lead{color:#cdbfd2}
+.lock{
+ margin:45px auto 0;width:min(620px,100%);border:1px solid #ffffff18;border-radius:30px;
+ padding:35px;background:#ffffff08
+}
+.secret{min-height:150px;display:grid;place-items:center;text-align:center}
+.secret p{font:500 31px/1.15 "Cormorant Garamond";color:#f4eaf7}
+.secret button{background:transparent;border:1px solid #cdb4d8;color:white;padding:11px 18px;border-radius:99px;margin-top:22px}
+
+/* SEND */
+.send{background:linear-gradient(160deg,#f8effb,#eadcf1)}
+.send-box{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:45px}
+.panel{background:#ffffffb8;border:1px solid #fff;border-radius:30px;padding:30px;box-shadow:0 20px 50px #57366512}
+label{display:block;font-size:12px;color:#80678a;margin-bottom:9px}
+textarea{
+ width:100%;min-height:240px;resize:vertical;border:1px solid #dfcee6;background:#fffaff;
+ border-radius:20px;padding:18px;outline:0;color:var(--ink)
+}
+textarea:focus{border-color:#a77bc4;box-shadow:0 0 0 4px #a77bc41a}
+.upload{
+ border:2px dashed #c9afd4;border-radius:22px;padding:35px 18px;text-align:center;
+ cursor:pointer;background:#fffaff
+}
+.upload input{display:none}
+.upload strong{display:block;margin-bottom:8px}
+.upload span{font-size:12px;color:#907a98}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.preview img{width:100%;height:100px;object-fit:cover;border-radius:12px}
+.send-btn{width:100%;border:0;background:#5f3d70;color:white;padding:15px;border-radius:99px;margin-top:18px}
+.status{font-size:12px;color:#755a80;text-align:center;margin-top:12px;min-height:18px}
+
+footer{text-align:center;padding:70px 20px;background:#241a2a;color:#cdbed1}
+footer b{font:600 35px "Cormorant Garamond";color:white}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:#170f1bcc;display:none;place-items:center;z-index:30;padding:20px}
+#lightbox.on{display:grid}
+#lightbox img{max-width:95%;max-height:85vh;border-radius:18px}
+#closeLight{position:absolute;top:20px;right:25px;border:0;background:#fff;color:#2d2135;border-radius:99px;width:40px;height:40px}
+
+@media(max-width:760px){
+ nav{width:94%}.navlinks button{display:none}.navlinks button:last-child{display:block}
+ .doors,.cards,.polaroids,.send-box{grid-template-columns:1fr}
+ .door{min-height:250px}.door .emoji{margin:25px 0 10px}
+ .polaroid:nth-child(2){margin-top:0}.photo{height:300px}
+ section{padding:100px 16px}
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-inner">
+    <div class="intro-kicker">a tiny website made for one person</div>
+    <div class="intro-title">for you.</div>
+    <div class="intro-sub">No big explanation. Just open it and see where the little lavender trail takes you.</div>
+    <button class="open-btn" onclick="openSite()">Enter quietly →</button>
+  </div>
+</div>
+
+<main id="site">
+<nav>
+  <div class="brand">lavender.</div>
+  <div class="navlinks">
+    <button onclick="go('choices')">explore</button>
+    <button onclick="go('reasons')">reasons</button>
+    <button onclick="go('send')">leave a note</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">this is not a normal website</div>
+    <h1>For <span>you.</span></h1>
+    <p>
+      I could have just written a message. Instead, I made a tiny place
+      where you can wander, click things, uncover secrets, and leave something behind.
+    </p>
+    <div class="scroll">take your time</div>
+  </div>
+</section>
+
+<section id="choices" class="choice">
+  <div class="wrap">
+    <div class="label">01 / choose your path</div>
+    <h2>Which door?</h2>
+    <p class="lead">There is no wrong answer. Each one opens a different little thought.</p>
+    <div class="doors">
+      <button class="door" onclick="door(1)">
+        <div class="num">01</div><div class="emoji">🌙</div>
+        <h3>The Quiet One</h3><p>For the things that are easier to feel than say.</p>
+      </button>
+      <button class="door" onclick="door(2)">
+        <div class="num">02</div><div class="emoji">🪻</div>
+        <h3>The Lavender One</h3><p>For the small reasons this page exists.</p>
+      </button>
+      <button class="door" onclick="door(3)">
+        <div class="num">03</div><div class="emoji">✨</div>
+        <h3>The Random One</h3><p>Because the best memories are rarely planned.</p>
+      </button>
+    </div>
+    <div id="doorText"></div>
+  </div>
+</section>
+
+<section id="reasons">
+  <div class="wrap">
+    <div class="label">02 / flip something</div>
+    <h2>Things I never want to forget.</h2>
+    <p class="lead">Tap the cards. The front is only half the story.</p>
+    <div class="cards">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-inner">
+          <div class="face front"><span class="symbol">☕</span><small>tap to reveal</small><strong>The conversations</strong></div>
+          <div class="face back"><p>Even the completely pointless ones somehow became the conversations I remembered.</p></div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-inner">
+          <div class="face front"><span class="symbol">🦋</span><small>tap to reveal</small><strong>The little things</strong></div>
+          <div class="face back"><p>It was never the grand gestures. It was the tiny details that stayed.</p></div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-inner">
+          <div class="face front"><span class="symbol">🌧️</span><small>tap to reveal</small><strong>The comfort</strong></div>
+          <div class="face back"><p>Some people make silence feel comfortable. That is rarer than people think.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="random">
+  <div class="wrap">
+    <div class="label">03 / press the button</div>
+    <h2>One random reason.</h2>
+    <p class="lead" style="margin:auto">Whenever you need a tiny reminder, come back and press it again.</p>
+    <div class="random-box">
+      <div>
+        <div class="reason" id="reason">You make ordinary moments feel less ordinary.</div>
+        <button class="pill" onclick="randomReason()">Give me another ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="room">
+  <div class="wrap">
+    <div class="label">04 / your memory room</div>
+    <h2>A wall with no fixed pictures.</h2>
+    <p class="lead">Choose up to three photos below and turn these blank frames into your own little room.</p>
+    <div class="polaroids" id="polaroids">
+      <div class="polaroid"><div class="photo">🪻<br>photo one</div><div class="caption">a good day.</div></div>
+      <div class="polaroid"><div class="photo">📷<br>photo two</div><div class="caption">one to keep.</div></div>
+      <div class="polaroid"><div class="photo">✨<br>photo three</div><div class="caption">still smiling.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="vault">
+  <div class="wrap">
+    <div class="label">05 / secret vault</div>
+    <h2>A message that doesn't appear immediately.</h2>
+    <p class="lead">There is a little note hidden behind the lock. You only get to see it after one click.</p>
+    <div class="lock">
+      <div class="secret">
+        <div>
+          <div id="secretText" style="font-size:45px">🔐</div>
+          <button onclick="unlock()">unlock the note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="send" class="send">
+  <div class="wrap">
+    <div class="label">06 / leave something behind</div>
+    <h2>Your turn.</h2>
+    <p class="lead">Write a message, add a few photos, and send this little piece of the website back.</p>
+
+    <form class="send-box" id="messageForm"
+      action="https://formsubmit.co/cybermj2511@gmail.com"
+      method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="💜 A new message from your lavender website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+
+      <div class="panel">
+        <label for="message">YOUR MESSAGE</label>
+        <textarea id="message" name="message" maxlength="3000" required
+          placeholder="Say anything. A memory, a confession, a joke, a thank you..."></textarea>
+        <div style="text-align:right;font-size:11px;color:#9b849f;margin-top:7px"><span id="count">0</span>/3000</div>
+      </div>
+
+      <div class="panel">
+        <label>ADD PHOTOS</label>
+        <label class="upload" for="photos">
+          <strong>📸 Choose your memories</strong>
+          <span>JPG, PNG or WEBP · up to 10 MB total</span>
+          <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <div class="preview" id="preview"></div>
+        <button class="send-btn" type="submit">Send it quietly 💜</button>
+        <div class="status" id="status"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <b>made in lavender.</b>
+  <p style="margin-top:12px">Some things are better when they are a little unexpected.</p>
+</footer>
+</main>
+
+<div id="lightbox" onclick="closeLight()">
+  <button id="closeLight">×</button><img id="lightImg" src="" alt="">
+</div>
+
+<script>
+function openSite(){
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('site').classList.add('on');
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+const doorTexts={
+  1:"Some people don't need to fill every silence. Their presence already says enough. 🌙",
+  2:"Lavender because it feels soft without trying too hard. Calm, a little dreamy, and quietly memorable. 🪻",
+  3:"And then there are the completely random moments that become the stories you tell later. ✨"
+};
+function door(n){
+  const el=document.getElementById('doorText');
+  el.textContent=doorTexts[n];
+  el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450});
+}
+
+const reasons=[
+"You make ordinary moments feel less ordinary.",
+"You are easier to appreciate than to explain.",
+"Some conversations are worth remembering for no particular reason.",
+"You have a way of making little things matter.",
+"Your presence has a very quiet kind of magic.",
+"Some people are simply good to have around.",
+"You are one of those people.",
+"Even the random memories deserve a place somewhere."
+];
+function randomReason(){
+  const el=document.getElementById('reason');
+  let next=reasons[Math.floor(Math.random()*reasons.length)];
+  el.animate([{opacity:.1,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:400});
+  el.textContent=next;
+}
+
+function unlock(){
+  document.getElementById('secretText').innerHTML=
+    '<p>“If you ever forget how much the little things matter, come back here. This page will still be purple.” 💜</p>';
+}
+
+const photos=document.getElementById('photos');
+const preview=document.getElementById('preview');
+const polaroids=document.querySelectorAll('.photo');
+photos.addEventListener('change',()=>{
+  preview.innerHTML='';
+  let total=0;
+  Array.from(photos.files).forEach((file,i)=>{
+    total+=file.size;
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=document.createElement('img');
+      img.src=e.target.result;
+      preview.appendChild(img);
+      if(i<3){
+        polaroids[i].innerHTML='';
+        const big=document.createElement('img');
+        big.src=e.target.result;
+        big.alt='Uploaded memory';
+        polaroids[i].appendChild(big);
+        polaroids[i].onclick=()=>{
+          document.getElementById('lightImg').src=e.target.result;
+          document.getElementById('lightbox').classList.add('on');
+        };
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  if(total>10*1024*1024){
+    alert('Please keep the selected photos under 10 MB total.');
+    photos.value='';preview.innerHTML='';
+  }
+});
+
+const msg=document.getElementById('message');
+msg.addEventListener('input',()=>document.getElementById('count').textContent=msg.value.length);
+
+document.getElementById('messageForm').addEventListener('submit',()=>{
+  document.getElementById('status').textContent='Sending your little message… 💜';
+});
+
+function closeLight(){document.getElementById('lightbox').classList.remove('on')}
+</script>
+</body>
+</html>
